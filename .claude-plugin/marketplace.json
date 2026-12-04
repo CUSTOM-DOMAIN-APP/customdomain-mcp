@@ -11,7 +11,7 @@
     {
       "name": "customdomain",
       "source": "./plugins/customdomain",
-      "description": "Connect custom domains with DNS and HTTPS handled for you, and build the widget into your product.",
+      "description": "Set up custom domains for your product with the embedded widget, check connections and diagnose one that is not live.",
       "category": "productivity",
       "homepage": "https://customdomain.ai/mcp-server"
     }
