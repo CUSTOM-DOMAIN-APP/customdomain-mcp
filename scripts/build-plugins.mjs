@@ -7,6 +7,9 @@
 //   node scripts/build-plugins.mjs --check    validate, then fail if a generated folder differs (for CI)
 //   node scripts/build-plugins.mjs --validate validate skills/ only
 //
+// Validation also fails when a skill (or a plugin README or manifest) names an MCP tool that TOOLS.md does not list:
+// TOOLS.md is the one list of what the hosted server serves.
+//
 // Validation also checks every `METHOD /v1/path` call, webhook event name and `customdomain:` widget message the
 // skills name against the product's API description and widget protocol file. This repo holds neither, so they are
 // read from a local checkout of the main repo when CUSTOMDOMAIN_REPO_PATH is set, and otherwise fetched from the
@@ -32,11 +35,10 @@ const MAX_DESCRIPTION = 1024;
 const MAX_LINES = 500;
 
 // Each target plugin: where its skills go, which skills it gets, and any extra frontmatter key it needs.
-// The Codex plugin points at the connection and repair profile of the server, which has no domain search
-// tools, so it leaves out find-a-domain.
+// Both plugins get every skill.
 const TARGETS = [
   { id: "claude", dir: "plugins/customdomain/skills", exclude: [], extraKeys: [] },
-  { id: "openai", dir: "plugins/customdomain-openai/skills", exclude: ["find-a-domain"], extraKeys: [] },
+  { id: "openai", dir: "plugins/customdomain-openai/skills", exclude: [], extraKeys: [] },
 ];
 
 const BANNER = (name) =>
@@ -112,6 +114,31 @@ const CALLS = [
   new RegExp(`()https://api\\.customdomain\\.ai(/v1/${PATH_CHARS})`, "g"),
 ];
 const template = (p) => p.replace(/^\/v1/, "").replace(/\{[^}]*\}|<[^>]*>/g, "{}");
+
+// A word in backticks that starts with one of these verbs and has a hyphen reads as a tool name. Every such name must
+// be a tool TOOLS.md lists. The verbs are the ones the server's tool names begin with, listed or retired.
+const TOOL_VERBS = [
+  "list", "get", "create", "update", "set", "revoke", "mint", "delete", "test", "check", "recheck", "diagnose",
+  "invite", "change", "remove", "read", "search", "generate", "connect", "reapply", "disconnect", "discover",
+  "forward", "add", "migrate", "rollback", "find", "use",
+];
+const TOOL_NAME = new RegExp(`^(?:${TOOL_VERBS.join("|")})-[a-z]+(?:-[a-z]+)*$`);
+
+/** The tools TOOLS.md lists: the first column of its "at a glance" table. */
+function loadToolNames() {
+  const text = fs.readFileSync(path.join(ROOT, "TOOLS.md"), "utf8");
+  const names = new Set();
+  for (const m of text.matchAll(/^\| \[`([a-z][a-z-]*)`\]\(#[a-z-]+\) \|/gm)) names.add(m[1]);
+  return names;
+}
+
+/** Fails on any tool name in a text file that TOOLS.md does not list. `at` names the file in the message. */
+function checkToolNames(at, text, tools) {
+  const skills = new Set(listSkillNames());
+  for (const m of text.matchAll(/`([a-z][a-z0-9-]*)`/g)) {
+    if (TOOL_NAME.test(m[1]) && !tools.has(m[1]) && !skills.has(m[1])) fail(at, `names the tool ${m[1]}, which TOOLS.md does not list`);
+  }
+}
 
 /** Reads the OpenAPI file and the widget protocol file: local checkout first, then the pinned raw files. */
 async function loadReference() {
@@ -262,6 +289,16 @@ function write(target, expected) {
 const names = listSkillNames();
 if (names.length === 0) fail("skills", "no skills found");
 for (const name of names) validateSkill(name);
+const tools = loadToolNames();
+if (tools.size === 0) fail("TOOLS.md", "no tools found in its table, so skills cannot be checked against it");
+for (const name of names) {
+  for (const rel of walk(path.join(SOURCE, name)).filter((r) => r.endsWith(".md"))) {
+    checkToolNames(`skills/${name}/${rel}`, fs.readFileSync(path.join(SOURCE, name, rel), "utf8"), tools);
+  }
+}
+for (const rel of ["plugins/customdomain/README.md", "plugins/customdomain-openai/README.md", "plugins/customdomain-openai/.codex-plugin/plugin.json"]) {
+  checkToolNames(rel, fs.readFileSync(path.join(ROOT, rel), "utf8"), tools);
+}
 const reference = await loadReference();
 if (reference) {
   const apiPaths = loadApiPaths(reference.openapi);

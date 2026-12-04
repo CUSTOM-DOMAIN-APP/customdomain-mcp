@@ -11,6 +11,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-04
+
+The hosted server now lists the platform set of 27 tools: applications, where customer domains point, API keys,
+the widget token and embed setup, webhooks, listing, checking and diagnosing connections, usage, members and the
+audit log. Buying and searching for domains, nameserver moves, saved access, the guided connect tool, email
+records and forwarding left the list; a person connects a domain with the embedded widget. The listing, the tool
+reference and the skills match, and the skill check fails when a skill names a tool the reference does not list.
+
 ### Added
 
 - `scripts/build-plugins.mjs --validate` now checks every `METHOD /v1/path` call, webhook event name and `customdomain:` widget message in the skills against the product's API description and widget protocol file, read from a checkout named by `CUSTOMDOMAIN_REPO_PATH` or fetched at the commit pinned in `scripts/validate-sources.json` (skipped with a warning when neither works). The `integrate-widget` skill gains a token route reference.
@@ -269,6 +277,7 @@ there are no earlier entries.
 - The `server.json` description here is newer than the one the registry shows for 0.4.0. A registry version
   is immutable, so the new description reaches the registry with the next version.
 
+[0.8.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.8.0
 [0.7.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.7.0
 [0.6.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.6.0
 [0.5.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.5.0
