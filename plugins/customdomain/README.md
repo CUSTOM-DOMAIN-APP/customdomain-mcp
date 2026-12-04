@@ -6,7 +6,8 @@ CustomDomain™ lets a software product give its customers their own domains. Th
 
 - **MCP server** `customdomain` at `https://mcp.customdomain.ai/mcp` (remote, streamable HTTP, OAuth sign in). The tools are listed in [TOOLS.md](https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/blob/main/TOOLS.md).
 - **Skills** that teach Claude the order of calls:
-  - `connect-a-domain`: pick the application, say where domains point, get the widget steps and watch connections.
+  - `configure-application`: create an application, say where domains point and test the embed.
+  - `connect-a-domain`: pick the application, get the widget steps and watch connections.
   - `fix-a-domain`: read what public DNS shows, check again, and read certificate state.
   - `get-started`: what CustomDomain™ does and which skill to use.
   - `integrate-widget`, `setup-webhooks`, `go-live-checklist`, `debug-failed-connection`: for a software company building the widget into its product. They use the REST API and the SDK, not the MCP tools.

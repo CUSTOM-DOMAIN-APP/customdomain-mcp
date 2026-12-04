@@ -11,31 +11,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.8.0] - 2026-12-04
-
-The hosted server now lists the platform set of 27 tools: applications, where customer domains point, API keys,
-the widget token and embed setup, webhooks, listing, checking and diagnosing connections, usage, members and the
-audit log. Buying and searching for domains, nameserver moves, saved access, the guided connect tool, email
-records and forwarding left the list; a person connects a domain with the embedded widget. The listing, the tool
-reference and the skills match, and the skill check fails when a skill names a tool the reference does not list.
-
 ### Added
 
 - `scripts/build-plugins.mjs --validate` now checks every `METHOD /v1/path` call, webhook event name and `customdomain:` widget message in the skills against the product's API description and widget protocol file, read from a checkout named by `CUSTOMDOMAIN_REPO_PATH` or fetched at the commit pinned in `scripts/validate-sources.json` (skipped with a warning when neither works). The `integrate-widget` skill gains a token route reference.
 - `skills/` at the repository root is the one source of the agent skills. Both plugins' skills are generated from it
   by `scripts/build-plugins.mjs` (with a `--check` mode that CI runs). New skills for a software company building the
   widget into its product: `integrate-widget`, `setup-webhooks`, `go-live-checklist` and `debug-failed-connection`.
-  The Claude plugin is at 0.1.3 and the OpenAI plugin at 0.1.2. Buying a domain is no longer in any skill.
+  The Claude plugin is at 0.1.4 and the OpenAI plugin at 0.1.3. Buying a domain is no longer in any skill.
 - An OpenAI plugin package, [`plugins/customdomain-openai`](plugins/customdomain-openai), and a Codex marketplace
-  file at `.agents/plugins/marketplace.json`. It carries the connect, fix and email skills and points at the
+  file at `.agents/plugins/marketplace.json`. It carries the connect and fix skills and points at the
   hosted server's connection and repair profile. It leaves out buying a domain and workspace administration.
 
 ### Changed
 
-- The OpenAI plugin is at 0.1.1: its skills use only the eighteen tools of the ChatGPT profile, the listing names
+- The OpenAI plugin is at 0.1.1: its skills use only tools its endpoint serves, and the build fails if one does not, the listing names
   the developer as CustomDomain™, files it under Developer Tools and carries updated privacy, terms and support
   links, and the review test cases state the expected behavior. Buying domains, plans and workspace admin stay in
   the console.
+
+## [0.8.0] - 2026-12-04
+
+### Changed
+
+- The hosted server now lists the platform tools: applications, where customer domains point, API keys, the widget token and embed setup, webhooks, connections, usage, members and the audit log. Buying and searching for domains, nameserver moves, saved access, the guided connect tool, email records and forwarding left the list; a person connects a domain with the embedded widget. The listing, the tool reference and the skills match.
 
 ## [0.7.0] (2026-11-09)
 

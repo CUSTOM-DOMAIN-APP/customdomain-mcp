@@ -7,8 +7,8 @@
 //   node scripts/build-plugins.mjs --check    validate, then fail if a generated folder differs (for CI)
 //   node scripts/build-plugins.mjs --validate validate skills/ only
 //
-// Validation also fails when a skill (or a plugin README or manifest) names an MCP tool that TOOLS.md does not list:
-// TOOLS.md is the one list of what the hosted server serves.
+// Validation also fails when a skill (or a plugin README or manifest) names an MCP tool its plugin's server does not
+// serve: TOOLS.md is the one list of what the hosted server serves, and the OpenAI target has its own shorter list.
 //
 // Validation also checks every `METHOD /v1/path` call, webhook event name and `customdomain:` widget message the
 // skills name against the product's API description and widget protocol file. This repo holds neither, so they are
@@ -35,10 +35,17 @@ const MAX_DESCRIPTION = 1024;
 const MAX_LINES = 500;
 
 // Each target plugin: where its skills go, which skills it gets, and any extra frontmatter key it needs.
-// Both plugins get every skill.
+// The Claude plugin connects to the full hosted server (every tool in TOOLS.md) and gets every skill. The OpenAI
+// plugin connects to the ChatGPT endpoint, which serves only the tools in `tools` below, so it gets only the skills
+// that name no other tool. Validation fails when a skill a target ships names a tool outside its list, or names a
+// skill that target leaves out.
 const TARGETS = [
-  { id: "claude", dir: "plugins/customdomain/skills", exclude: [], extraKeys: [] },
-  { id: "openai", dir: "plugins/customdomain-openai/skills", exclude: [], extraKeys: [] },
+  { id: "claude", dir: "plugins/customdomain/skills", exclude: [], extraKeys: [], tools: null,
+    docs: ["plugins/customdomain/README.md", "plugins/customdomain/.claude-plugin/plugin.json", ".claude-plugin/marketplace.json"] },
+  { id: "openai", dir: "plugins/customdomain-openai/skills", exclude: ["configure-application"], extraKeys: [],
+    tools: new Set(["list-applications", "get-application", "get-widget-setup", "list-connections", "check-connection-status",
+      "recheck-connection", "check-certificate-status", "diagnose-connection", "list-webhooks", "list-webhook-deliveries"]),
+    docs: ["plugins/customdomain-openai/README.md", "plugins/customdomain-openai/.codex-plugin/plugin.json"] },
 ];
 
 const BANNER = (name) =>
@@ -135,8 +142,10 @@ function loadToolNames() {
 /** Fails on any tool name in a text file that TOOLS.md does not list. `at` names the file in the message. */
 function checkToolNames(at, text, tools) {
   const skills = new Set(listSkillNames());
-  for (const m of text.matchAll(/`([a-z][a-z0-9-]*)`/g)) {
-    if (TOOL_NAME.test(m[1]) && !tools.has(m[1]) && !skills.has(m[1])) fail(at, `names the tool ${m[1]}, which TOOLS.md does not list`);
+  // Markdown names a tool in backticks; a JSON manifest names one as a bare word inside a string.
+  const re = at.endsWith(".json") ? /(?<![A-Za-z0-9-])([a-z]+(?:-[a-z]+)+)(?![A-Za-z0-9-])/g : /`([a-z][a-z0-9-]*)`/g;
+  for (const m of text.matchAll(re)) {
+    if (TOOL_NAME.test(m[1]) && !tools.has(m[1]) && !skills.has(m[1])) fail(at, `names the tool ${m[1]}, which the server this file connects to does not serve`);
   }
 }
 
@@ -296,8 +305,23 @@ for (const name of names) {
     checkToolNames(`skills/${name}/${rel}`, fs.readFileSync(path.join(SOURCE, name, rel), "utf8"), tools);
   }
 }
-for (const rel of ["plugins/customdomain/README.md", "plugins/customdomain-openai/README.md", "plugins/customdomain-openai/.codex-plugin/plugin.json"]) {
-  checkToolNames(rel, fs.readFileSync(path.join(ROOT, rel), "utf8"), tools);
+for (const target of TARGETS) {
+  // What the target serves: TOOLS.md for the full server, or the target's own shorter list.
+  const served = target.tools ?? tools;
+  for (const bad of target.tools ? [...target.tools].filter((t) => !tools.has(t)) : []) fail(target.id, `lists ${bad}, which TOOLS.md does not list`);
+  for (const rel of target.docs) {
+    checkToolNames(rel, fs.readFileSync(path.join(ROOT, rel), "utf8"), served);
+  }
+  for (const name of names.filter((n) => !target.exclude.includes(n))) {
+    for (const rel of walk(path.join(SOURCE, name)).filter((r) => r.endsWith(".md"))) {
+      const at = `${target.dir}/${name}/${rel}`;
+      const text = fs.readFileSync(path.join(SOURCE, name, rel), "utf8");
+      checkToolNames(at, text, served);
+      for (const m of text.matchAll(/`([a-z][a-z0-9-]*)`/g)) {
+        if (target.exclude.includes(m[1])) fail(at, `names the skill ${m[1]}, which the ${target.id} plugin does not ship`);
+      }
+    }
+  }
 }
 const reference = await loadReference();
 if (reference) {
