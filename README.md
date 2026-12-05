@@ -1,4 +1,8 @@
-# CustomDomain™ MCP Server: custom domains for AI agents
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/customdomain-mark-dark.png"><img src=".github/media/customdomain-mark.png" alt="CustomDomain" width="56"></picture></p>
+<h1 align="center">CustomDomain™ MCP</h1>
+<p align="center"><b>The hosted MCP server for teams that embed the CustomDomain™ widget: connect, check and fix your users' domains from your agent.</b></p>
+<p align="center"><a href="https://registry.modelcontextprotocol.io/v0/servers?search=ai.customdomain%2Fmcp"><img src="https://img.shields.io/badge/MCP%20registry-ai.customdomain%2Fmcp-1c1917?style=flat&logo=modelcontextprotocol&logoColor=white" alt="MCP registry"></a> <a href="https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases"><img src="https://img.shields.io/github/v/release/CUSTOM-DOMAIN-APP/customdomain-mcp?style=flat&color=1c1917&logo=github&logoColor=white&label=release" alt="release"></a> <a href="https://docs.customdomain.ai/docs/mcp/overview"><img src="https://img.shields.io/badge/docs-MCP-1c1917?style=flat" alt="docs"></a> <a href="https://www.producthunt.com/products/custom-domain"><img src="https://img.shields.io/badge/Product%20Hunt-CustomDomain-1c1917?style=flat&logo=producthunt&logoColor=white" alt="Product Hunt"></a></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/widget-flow-dark.png"><img src=".github/media/widget-flow-light.png" alt="The CustomDomain widget: your user types their domain, signs in at their provider, and it goes live" width="860"></picture></p>
 
 This is the official CustomDomain™ product MCP server. Its only endpoint is `https://mcp.customdomain.ai/mcp`,
 listed in the official MCP registry as `ai.customdomain/mcp`. No other host serves it, so a server at any other
@@ -9,12 +13,6 @@ customer domains point, API keys, the widget token and embed setup, webhooks, an
 A person connects a domain with the embedded widget.
 
 **Status:** Production · server 0.8.0
-
-[![live](https://img.shields.io/badge/live-mcp.customdomain.ai-1c1917?style=flat)](https://customdomain.ai/mcp-server)
-[![MCP registry](https://img.shields.io/badge/MCP%20registry-ai.customdomain%2Fmcp-1c1917?style=flat)](https://registry.modelcontextprotocol.io/v0/servers?search=ai.customdomain%2Fmcp)
-[![protocol](https://img.shields.io/badge/protocol-2025--06--18-1c1917?style=flat)](https://docs.customdomain.ai/docs/mcp/overview)
-[![docs](https://img.shields.io/badge/docs-docs.customdomain.ai-1c1917?style=flat)](https://docs.customdomain.ai/docs/mcp/overview)
-[![license](https://img.shields.io/badge/license-MIT-1c1917?style=flat)](./LICENSE)
 
 [Website](https://customdomain.ai) · [Docs](https://docs.customdomain.ai/docs) · [Console](https://app.customdomain.ai) · [Product page](https://customdomain.ai/mcp-server) · [MCP docs](https://docs.customdomain.ai/docs/mcp/overview) · [Tool reference](./TOOLS.md) · [Pricing](https://customdomain.ai/pricing)
 
@@ -194,9 +192,9 @@ to call that tool without asking.
 
 | Client | How it connects | Notes |
 |---|---|---|
-| Claude Code | Native streamable HTTP | `claude mcp add --transport http`; sign in with `/mcp`, or pass a key header |
-| Claude Desktop | Custom connector | Settings → Connectors → Add custom connector; signs in with OAuth |
-| Cursor | Native HTTP with headers | `~/.cursor/mcp.json` with the key from an environment variable; no sign-in yet |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/claude/e7e5e4"><img src="https://cdn.simpleicons.org/claude/1c1917" alt="Claude" width="18" height="18"></picture> Claude Code | Native streamable HTTP | `claude mcp add --transport http`; sign in with `/mcp`, or pass a key header |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/claude/e7e5e4"><img src="https://cdn.simpleicons.org/claude/1c1917" alt="Claude" width="18" height="18"></picture> Claude Desktop | Custom connector | Settings → Connectors → Add custom connector; signs in with OAuth |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.simpleicons.org/cursor/e7e5e4"><img src="https://cdn.simpleicons.org/cursor/1c1917" alt="Cursor" width="18" height="18"></picture> Cursor | Native HTTP with headers | `~/.cursor/mcp.json` with the key from an environment variable; no sign-in yet |
 | ChatGPT | Custom MCP server in a workspace, or the OpenAI plugin | Signs in with OAuth; it cannot send an API key |
 | Anything else | `POST /mcp`, JSON-RPC 2.0 | Follow the 401 to sign in, or send a Bearer in the `Authorization` header |
 
