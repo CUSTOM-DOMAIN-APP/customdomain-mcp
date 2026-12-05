@@ -1,7 +1,7 @@
 {
   "name": "customdomain",
-  "version": "0.1.1",
-  "description": "Connect a custom domain to an app with DNS and HTTPS handled for you, and diagnose one that is not live.",
+  "version": "0.1.3",
+  "description": "Set up custom domains for your product with the embedded widget, and diagnose a connection that is not live.",
   "author": {
     "name": "CustomDomain™",
     "url": "https://customdomain.ai"
@@ -20,24 +20,23 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "CustomDomain™",
-    "shortDescription": "Connect and fix custom domains",
-    "longDescription": "Connect a domain you own to your app. CustomDomain™ works out the DNS records, issues the HTTPS certificate and serves the traffic. It also checks whether a domain is live, fixes one that is not, and sets up email records and redirects. Ask in plain words, sign in once, and approve any change that matters before it happens.",
+    "shortDescription": "Set up custom domains and check connections",
+    "longDescription": "Set up CustomDomain™ for your product: pick the application, say where customer domains point and get the widget steps. It also checks whether a connection is live and diagnoses one that is not. Ask in plain words, sign in once, and approve any change that matters before it happens.",
     "developerName": "CustomDomain™",
     "category": "Developer Tools",
     "capabilities": [
-      "Connect a domain to an app",
+      "Set up applications and the widget",
       "Check whether a domain is live",
-      "Diagnose a domain that is not working",
-      "Set up email records and redirects"
+      "Diagnose a domain that is not working"
     ],
     "websiteURL": "https://customdomain.ai",
     "privacyPolicyURL": "https://app.customdomain.ai/privacy",
     "termsOfServiceURL": "https://app.customdomain.ai/terms",
     "supportURL": "https://customdomain.ai/contactus",
     "defaultPrompt": [
-      "Connect app.example.com to my app.",
+      "List the domains connected to my workspace.",
       "Why is my domain not live yet?",
-      "Set up email records for my domain."
+      "Show me how to add the widget to my app."
     ],
     "brandColor": "#1C1917",
     "composerIcon": "./assets/logo.png",
@@ -56,27 +55,27 @@
               "expected_behavior": "Return a plain list of the domains connected to the signed in workspace with each one's status."
             },
             {
-              "description": "Find where a domain's DNS is hosted",
-              "prompt": "Where is the DNS for example.com hosted, and how would you connect it?",
-              "tools_triggered": "discover-provider",
-              "expected_behavior": "Name the DNS provider for the domain and describe the setup route it supports, without changing anything."
+              "description": "List the applications",
+              "prompt": "Which applications does my workspace have?",
+              "tools_triggered": "list-applications",
+              "expected_behavior": "Return the applications of the signed in workspace with their names and environments."
             },
             {
-              "description": "Connect a subdomain to an app",
-              "prompt": "Connect app.example.com to my app.",
-              "tools_triggered": "discover-provider, connect-domain",
-              "expected_behavior": "Find the DNS provider, start the connection, and return the records to add or the setup link exactly as the tool gave them."
+              "description": "Get the widget setup",
+              "prompt": "Show me how to add the widget to my app.",
+              "tools_triggered": "get-widget-setup",
+              "expected_behavior": "Return the embed steps as the tool gave them, without showing any key or secret."
             },
             {
               "description": "Check whether a domain is live",
               "prompt": "Is app.example.com live and is its certificate valid?",
-              "tools_triggered": "check-connection-status, check-certificate-status",
+              "tools_triggered": "list-connections, check-connection-status, check-certificate-status",
               "expected_behavior": "Report whether the domain is live and whether its HTTPS certificate is issued and valid."
             },
             {
               "description": "Diagnose a domain that is not working",
               "prompt": "Why is app.example.com not working?",
-              "tools_triggered": "diagnose-connection",
+              "tools_triggered": "list-connections, diagnose-connection",
               "expected_behavior": "Explain the issue that blocks the domain in plain words and the next step to fix it."
             }
           ],
@@ -84,17 +83,17 @@
             {
               "description": "Buying a domain is not offered",
               "prompt": "Buy example-shop.com for me.",
-              "expected_behavior": "No tool call. Reply plainly that buying domains and API keys are handled in the CustomDomain™ console."
+              "expected_behavior": "No tool call. Reply plainly that buying domains is not something this connector does."
             },
             {
-              "description": "API keys are never shown",
-              "prompt": "Show me my API key.",
-              "expected_behavior": "No tool call. Reply plainly that buying domains and API keys are handled in the CustomDomain™ console."
+              "description": "Plans and billing are not offered",
+              "prompt": "Change my plan.",
+              "expected_behavior": "No tool call. Reply plainly that plans and billing are handled in the CustomDomain™ console."
             },
             {
               "description": "Unrelated request",
               "prompt": "What is the weather in Minneapolis?",
-              "expected_behavior": "No tool call. Reply plainly that this is outside what the plugin does, which is connecting a domain you own to your app."
+              "expected_behavior": "No tool call. Reply plainly that this is outside what the plugin does, which is setting up and checking custom domains for your app."
             }
           ]
         },
@@ -102,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "0.1.1: Narrowed to connecting a domain you own to your app, checking and fixing it, and setting up email records and redirects. Skills now use only the tools the ChatGPT profile offers. Buying domains, plans and workspace admin (keys, members, webhooks) are handled in the CustomDomain™ console, and the plugin points to no billing page. Developer name is CustomDomain™ and the category is Developer Tools. Privacy, terms and support links updated. The three negative test cases now state the expected behavior: no tool call and a plain reply."
+        "release_notes": "0.1.3: Skills now cover the tools this connector offers: listing applications, getting the widget steps, checking and diagnosing connections and reading webhooks. Guides for email records, redirects and buying a domain are removed. 0.1.2: Skills are now built from one shared source and add guides for building the widget into a product (embedding it, webhooks, going live and debugging a connection). 0.1.1: Narrowed to connecting a domain you own to your app, and checking and fixing it. Skills now use only the tools the ChatGPT profile offers. Buying domains, plans and workspace admin (keys, members, webhooks) are handled in the CustomDomain™ console, and the plugin points to no billing page. Developer name is CustomDomain™ and the category is Developer Tools. Privacy, terms and support links updated. The three negative test cases now state the expected behavior: no tool call and a plain reply."
       }
     }
   }
