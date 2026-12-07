@@ -19,7 +19,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 - Five rendered illustrations under `media/` that tell the product story (the problem, how it works, the API
   and SDK, the assistant connector, and a hero image) with their HTML sources and `media/render.sh`, shown in the
-  README. They use example domains and made-up data.
+  README. They use example domains and made-up data. The pages carry no status pills, tags, check icons or alarm screens.
 - A dark logo for the OpenAI plugin (`assets/logo-dark.png`), wired as `logoDark` and `composerIconDark`.
 
 ### Changed
