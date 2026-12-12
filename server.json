@@ -3,7 +3,7 @@
   "name": "ai.customdomain/mcp",
   "title": "CustomDomain™",
   "description": "Custom domains for SaaS and AI agents: apps, keys, widget, webhooks and connection status.",
-  "version": "0.8.1",
+  "version": "0.8.0",
   "websiteUrl": "https://customdomain.ai",
   "icons": [
     {

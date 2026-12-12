@@ -28,14 +28,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the developer as CustomDomain™, files it under Developer Tools and carries updated privacy, terms and support
   links, and the review test cases state the expected behavior. Buying domains, plans and workspace admin stay in
   the console.
-
-## [0.8.1] - 2026-12-11
-
-### Changed
-
-- The `get-usage` description now speaks of the calendar month and of domains connected against what the plan includes. A connection past the allowance is recorded, never refused. The tool reference (`TOOLS.md`) matches.
 - The readme gains a "Pricing and coverage" section: plans start at $99 a month, no plan has a free trial, and Sandbox stays free for testing.
 - The OpenAI plugin readme points to the pricing page.
+- Documentation only: no change to the tools, the hosted server or `server.json`. The `get-usage` wording and a server version bump wait for the hosted server change (product slice S5); `TOOLS.md` is regenerated from the hosted `tools/list` output when that ships.
 
 ## [0.8.0] - 2026-12-04
 
