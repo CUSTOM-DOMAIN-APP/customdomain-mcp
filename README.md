@@ -12,7 +12,7 @@ The hosted server lets Claude and other AI agents build and run a custom domain 
 customer domains point, API keys, the widget token and embed setup, webhooks, and the state of every connection.
 A person connects a domain with the embedded widget.
 
-**Status:** Production · server 0.8.0
+**Status:** Production · server 0.8.1
 
 [Website](https://customdomain.ai) · [Docs](https://docs.customdomain.ai/docs) · [Console](https://app.customdomain.ai) · [Product page](https://customdomain.ai/mcp-server) · [MCP docs](https://docs.customdomain.ai/docs/mcp/overview) · [Tool reference](./TOOLS.md) · [Pricing](https://customdomain.ai/pricing)
 
@@ -312,7 +312,7 @@ curl -s https://mcp.customdomain.ai/.well-known/agent/mcp.json | jq '{version, t
 
 One version number describes the server: the `version` in the registry entry, in
 [`/.well-known/agent/mcp.json`](https://mcp.customdomain.ai/.well-known/agent/mcp.json) and in `server.json`
-here. The current version is **0.8.0**. Every version has a [CHANGELOG.md](./CHANGELOG.md) entry. Pin your
+here. The current version is **0.8.1**. Every version has a [CHANGELOG.md](./CHANGELOG.md) entry. Pin your
 integration to tool names and to the `connected` boolean, not to a version string.
 
 ## Known limitations
@@ -329,6 +329,10 @@ integration to tool names and to the `connected` boolean, not to a version strin
 No credential belongs in this repository, and none is here. Prefer a delegated agent token (scoped, revocable)
 or an application scoped JWT over a workspace wide `cd_live_` key for anything an agent touches. Report a
 vulnerability as described under Support, never in a public issue.
+
+## Pricing and coverage
+
+CustomDomain™ plans start at $99 a month. No plan has a free trial, and Sandbox stays free for testing. See [customdomain.ai/pricing](https://customdomain.ai/pricing) for the plans and what each includes.
 
 ## Related
 

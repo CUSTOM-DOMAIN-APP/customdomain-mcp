@@ -1,6 +1,6 @@
 # Tool reference
 
-Every tool the hosted CustomDomain™ MCP server lists (server 0.8.0, protocol
+Every tool the hosted CustomDomain™ MCP server lists (server 0.8.1, protocol
 `2025-06-18`), with its arguments and the scope it needs. The server is at
 `https://mcp.customdomain.ai/mcp` (streamable HTTP, JSON-RPC 2.0). See the
 [README](README.md) for client setup.
@@ -363,15 +363,16 @@ Each issue carries a `severity` of `blocking` or `warning` and a plain `message`
 
 ## get-usage
 
-Read the workspace's plan usage for a billing period. Scope `stats:read`. Read
-only, closed world.
+Read the workspace's plan usage for a calendar month (UTC). Scope `stats:read`.
+Read only, closed world.
 
 | Argument | Type | Required | Notes |
 | --- | --- | --- | --- |
-| `period` | string | no | The period as `YYYY-MM`; the current period by default. |
+| `period` | string | no | The month as `YYYY-MM`; the current month by default. |
 
-Returns the plan, the domains used against the quota, what remains, whether the
-quota is enforced and the billing state.
+Returns the plan, the domains connected in that month against what the plan
+includes, what remains, whether the allowance is enforced and the billing state.
+A connection past the allowance is recorded, never refused.
 
 ## list-members
 
