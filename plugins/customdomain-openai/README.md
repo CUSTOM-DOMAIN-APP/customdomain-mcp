@@ -8,7 +8,7 @@ agent the order of calls.
 - Set up applications, where customer domains point, and the embedded widget.
 - Check whether a connection is live and its certificate is valid, and diagnose one that is not.
 
-Plans and billing are handled in the CustomDomain™ console at https://app.customdomain.ai, not here.
+Plans and billing are handled in the CustomDomain™ console at https://app.customdomain.ai, not here. Plans start at $99 a month with no free trial: see https://customdomain.ai/pricing.
 
 ## Install in Codex
 

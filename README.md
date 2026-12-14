@@ -330,6 +330,10 @@ No credential belongs in this repository, and none is here. Prefer a delegated a
 or an application scoped JWT over a workspace wide `cd_live_` key for anything an agent touches. Report a
 vulnerability as described under Support, never in a public issue.
 
+## Pricing and coverage
+
+CustomDomain™ plans start at $99 a month. No plan has a free trial, and Sandbox stays free for testing. See [customdomain.ai/pricing](https://customdomain.ai/pricing) for the plans and what each includes.
+
 ## Related
 
 - [customdomain-sdk](https://github.com/CUSTOM-DOMAIN-APP/customdomain-sdk): the official JS/TS client, `customdomain-js` and `@customdomain/react`
