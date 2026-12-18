@@ -3,7 +3,7 @@
   "name": "ai.customdomain/mcp",
   "title": "CustomDomain™",
   "description": "Custom domains for SaaS and AI agents: apps, keys, widget, webhooks and connection status.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "websiteUrl": "https://customdomain.ai",
   "icons": [
     {
@@ -54,6 +54,30 @@
       ],
       "tools": [
         {
+          "name": "check-connection-status",
+          "scope": "domains:read"
+        },
+        {
+          "name": "list-connections",
+          "scope": "domains:read"
+        },
+        {
+          "name": "check-certificate-status",
+          "scope": "domains:read"
+        },
+        {
+          "name": "recheck-connection",
+          "scope": "domains:connect"
+        },
+        {
+          "name": "diagnose-connection",
+          "scope": "domains:read"
+        },
+        {
+          "name": "get-widget-setup",
+          "scope": "domains:read"
+        },
+        {
           "name": "list-applications",
           "scope": "app:read"
         },
@@ -78,6 +102,10 @@
           "scope": "app:write"
         },
         {
+          "name": "mint-widget-token",
+          "scope": "tokens:mint"
+        },
+        {
           "name": "list-api-keys",
           "scope": "keys:manage"
         },
@@ -90,19 +118,15 @@
           "scope": "keys:manage"
         },
         {
-          "name": "mint-widget-token",
-          "scope": "tokens:mint"
-        },
-        {
-          "name": "get-widget-setup",
-          "scope": "domains:read"
-        },
-        {
           "name": "list-webhooks",
           "scope": "app:read"
         },
         {
           "name": "create-webhook",
+          "scope": "app:write"
+        },
+        {
+          "name": "update-webhook",
           "scope": "app:write"
         },
         {
@@ -116,30 +140,6 @@
         {
           "name": "list-webhook-deliveries",
           "scope": "app:read"
-        },
-        {
-          "name": "list-connections",
-          "scope": "domains:read"
-        },
-        {
-          "name": "check-connection-status",
-          "scope": "domains:read"
-        },
-        {
-          "name": "recheck-connection",
-          "scope": "domains:connect"
-        },
-        {
-          "name": "check-certificate-status",
-          "scope": "domains:read"
-        },
-        {
-          "name": "diagnose-connection",
-          "scope": "domains:read"
-        },
-        {
-          "name": "get-usage",
-          "scope": "stats:read"
         },
         {
           "name": "list-members",
@@ -160,6 +160,14 @@
         {
           "name": "read-audit-log",
           "scope": "audit:read"
+        },
+        {
+          "name": "get-usage",
+          "scope": "stats:read"
+        },
+        {
+          "name": "get-analytics",
+          "scope": "stats:read"
         }
       ]
     }
