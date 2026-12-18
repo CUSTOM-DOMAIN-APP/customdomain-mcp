@@ -12,7 +12,7 @@ The hosted server lets Claude and other AI agents build and run a custom domain 
 customer domains point, API keys, the widget token and embed setup, webhooks, and the state of every connection.
 A person connects a domain with the embedded widget.
 
-**Status:** Production · server 0.8.0
+**Status:** Production · server 0.9.0
 
 [Website](https://customdomain.ai) · [Docs](https://docs.customdomain.ai/docs) · [Console](https://app.customdomain.ai) · [Product page](https://customdomain.ai/mcp-server) · [MCP docs](https://docs.customdomain.ai/docs/mcp/overview) · [Tool reference](./TOOLS.md) · [Pricing](https://customdomain.ai/pricing)
 
@@ -34,6 +34,40 @@ They fall into these groups:
 - **Workspace**: usage, members and the audit log.
 
 Anything that cannot be undone repeats the id of what it changes in `confirm`.
+
+The 29 tools the hosted server lists (required arguments are bold; a destructive tool asks the person first):
+
+| Tool | What it does | Kind | Arguments |
+|---|---|---|---|
+| `check-connection-status` | Read the live status of a domain connection by its connectionId (jobId is the same id under its older name), and get the DNS records to add in the records field. connected:true is the terminal signal; status is one of pending, propagating, live, failed, and errorCode says why a connection failed. managed:true means CustomDomain™ can repair the domain on its own; text read from DNS or worded by another party is returned under untrustedObserved. | read only | `connectionId`, `jobId` |
+| `list-connections` | List the domains connected across the account to inventory, monitor, and reconcile a whole portfolio, not just one job. | read only | `cursor`, `dnsHosting`, `limit`, `status` |
+| `check-certificate-status` | Read the HTTPS certificate of a connected domain: issuer, expiry, days left, whether renewal is failing and the last error. | read only | **`connectionId`** |
+| `recheck-connection` | Re-run a connection's DNS check now instead of waiting for the next scheduled one: a failed connection re-enters verification, a live one is checked for drift. | changes state, safe to repeat | **`connectionId`**, `dryRun` |
+| `diagnose-connection` | Explain, record by record, what public DNS shows for a connection and what the user still has to do: each record is found, missing or mismatch with what DNS answers today, plus the issues that explain it (a hostname typed in the Name field, a proxy in front, a leftover record). | read only | **`connectionId`** |
+| `get-widget-setup` | Get what a developer needs to embed the CustomDomain™ widget (customdomain-js) in their own product so their users connect their own domains: the npm package and install command, the server step that gets a widget token for the browser, the browser snippet that opens the connect modal, the React variant, and the docs links. | read only | `applicationId` |
+| `list-applications` | List the workspace's applications: id, name, environment, sandbox, connect target, DNS hosting setting and creation time. | read only | `cursor`, `limit` |
+| `get-application` | Get one application of the workspace by id: name, environment, sandbox, connect target, DNS hosting setting and whether end users may save a provider key. | read only | **`applicationId`** |
+| `create-application` | Create an application in the workspace, the unit a product embeds the widget with. | changes state | **`name`**, `confirm`, `dryRun`, `environment`, `sandbox` |
+| `update-application` | Change an application's settings: its name, its DNS hosting offer (off, offer or prefer, and the target DNS host), and whether end users may save a provider key for later. | destructive | **`applicationId`**, `confirm`, `dnsHostingMode`, `dnsHostingTarget`, `dryRun`, `endUserSavedAccess`, `name` |
+| `get-connect-target` | Read where an application's connected domains point: CustomDomain™'s own servers (mode edge) or the integrator's own servers (mode custom, with a CNAME target and apex IPv4 addresses), and how many existing domains a change would move. | read only | **`applicationId`** |
+| `set-connect-target` | Point an application's domains at the integrator's own servers (a CNAME target, plus IPv4 addresses for root domains) or back at CustomDomain™'s own servers (an empty cnameTarget). | destructive | **`applicationId`**, **`cnameTarget`**, `apexIpv4`, `confirm`, `confirm_code`, `dryRun` |
+| `mint-widget-token` | Mint a short lived widget token (15 minutes) that opens the connect flow for one application, optionally bound to one hostname and one end user. | changes state | **`applicationId`**, `confirm`, `domain`, `dryRun`, `endUserEmail`, `endUserRef` |
+| `list-api-keys` | List an application's API keys: id, name, prefix, environment, scopes, whether it is the default key, when it was last used, and whether it was revoked. | read only | **`applicationId`**, `cursor`, `limit` |
+| `create-api-key` | Create an API key for an application. | changes state | **`applicationId`**, `confirm`, `dryRun`, `environment`, `expires_at`, `idempotencyKey`, `scopes` |
+| `revoke-api-key` | Revoke an API key. | destructive | **`applicationId`**, **`keyId`**, `confirm`, `confirm_code`, `dryRun` |
+| `list-webhooks` | List the workspace's webhook endpoints: id, application, URL, subscribed events and creation time. | read only | `applicationId`, `cursor`, `limit` |
+| `create-webhook` | Register a webhook endpoint (an https URL) for domain events on an application: the one named by applicationId, or the sign-in's own application when it is left out. | changes state | **`url`**, `applicationId`, `confirm`, `dryRun`, `events`, `idempotencyKey` |
+| `update-webhook` | Change a webhook endpoint's URL, its events, or both, without a new endpoint or a new signing secret. | destructive | **`webhookId`**, `confirm`, `dryRun`, `events`, `url` |
+| `test-webhook` | Send a signed test event to a webhook endpoint now and report the delivery: the HTTP status the endpoint answered, whether it counted as delivered, and any error. | changes state | **`webhookId`**, `confirm`, `dryRun` |
+| `delete-webhook` | Delete a webhook endpoint; it receives no more events. confirm repeats the endpoint's id. dryRun: true says what would happen without doing it. | destructive | **`webhookId`**, `confirm`, `dryRun` |
+| `list-webhook-deliveries` | List recent webhook delivery attempts, newest first: event type, domain, endpoint URL, attempts, the status code the endpoint answered, whether it was delivered and the error. | read only | `applicationId`, `cursor`, `eventType`, `limit` |
+| `list-members` | List the workspace's members and open invitations: id, email, role (owner, admin, member or viewer), status (active, pending or expired), who invited them and when an invitation expires. | read only | `cursor`, `limit` |
+| `invite-member` | Invite a person to the workspace by email with a role of admin, member or viewer. | changes state | **`email`**, **`role`**, `confirm`, `dryRun` |
+| `change-member-role` | Change a member's role to admin, member or viewer. | destructive | **`memberId`**, **`role`**, `confirm`, `confirm_code`, `dryRun` |
+| `remove-member` | Remove a member from the workspace, or withdraw an open invitation. | destructive | **`memberId`**, `confirm`, `confirm_code`, `dryRun` |
+| `read-audit-log` | Read the workspace's audit log, newest first: who did what to which target and when. | read only | `action`, `cursor`, `limit` |
+| `get-usage` | Read the workspace's plan usage for a billing period: the plan, the domains used against the quota, what remains, whether the quota is enforced and the billing state. | read only | `period` |
+| `get-analytics` | Read how customers' domains are doing over the last days: how many connection attempts started and finished, how many connections are live, pending or failed, the live rate, the median time to go live, and a count for each day. | read only | `applicationId`, `days` |
 
 ## Quickstart
 
@@ -298,11 +332,14 @@ The repository holds two JSON manifests, the skills and three Markdown documents
 ```bash
 jq -e . server.json glama.json > /dev/null && echo "manifests parse"
 node scripts/build-plugins.mjs --check
+node scripts/check-live-tools.mjs
 ```
 
 `server.json` follows the MCP registry schema it declares (the `description` is at most 100 characters). The
-skill check fails when a skill names a tool that [TOOLS.md](./TOOLS.md) does not list. A live check of the
-hosted list needs nothing, because the manifest is public:
+skill check fails when a skill names a tool that [TOOLS.md](./TOOLS.md) does not list. The live tool check,
+`scripts/check-live-tools.mjs`, reads the live manifest and fails when the tool names in the first table of
+[TOOLS.md](./TOOLS.md) or in `server.json` differ from the tools the hosted server lists (it notes a version
+difference, and fails on it with `--strict-version`). The manifest is public, so a quick look needs nothing:
 
 ```bash
 curl -s https://mcp.customdomain.ai/.well-known/agent/mcp.json | jq '{version, tools: (.tools | length)}'
@@ -312,7 +349,7 @@ curl -s https://mcp.customdomain.ai/.well-known/agent/mcp.json | jq '{version, t
 
 One version number describes the server: the `version` in the registry entry, in
 [`/.well-known/agent/mcp.json`](https://mcp.customdomain.ai/.well-known/agent/mcp.json) and in `server.json`
-here. The current version is **0.8.0**. Every version has a [CHANGELOG.md](./CHANGELOG.md) entry. Pin your
+here. The current version is **0.9.0**. Every version has a [CHANGELOG.md](./CHANGELOG.md) entry. Pin your
 integration to tool names and to the `connected` boolean, not to a version string.
 
 ## Known limitations
