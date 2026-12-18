@@ -331,12 +331,14 @@ The repository holds two JSON manifests, the skills and three Markdown documents
 
 ```bash
 jq -e . server.json glama.json > /dev/null && echo "manifests parse"
+node scripts/build-plugins.mjs --check
 node scripts/check-live-tools.mjs
 ```
 
 `server.json` follows the MCP registry schema it declares (the `description` is at most 100 characters). The
-tool check, `scripts/check-live-tools.mjs`, reads the live manifest and fails when the tool names in the first
-table of [TOOLS.md](./TOOLS.md) or in `server.json` differ from the tools the hosted server lists (it notes a version
+skill check fails when a skill names a tool that [TOOLS.md](./TOOLS.md) does not list. The live tool check,
+`scripts/check-live-tools.mjs`, reads the live manifest and fails when the tool names in the first table of
+[TOOLS.md](./TOOLS.md) or in `server.json` differ from the tools the hosted server lists (it notes a version
 difference, and fails on it with `--strict-version`). The manifest is public, so a quick look needs nothing:
 
 ```bash
