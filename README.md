@@ -35,6 +35,24 @@ They fall into these groups:
 
 Anything that cannot be undone repeats the id of what it changes in `confirm`.
 
+## See it work
+
+CustomDomain™ is an embedded widget for SaaS products. The customer types a domain, signs in once, and the domain is
+set up and kept in sync. These are illustrations with example domains and made-up data, not screenshots of a customer
+account.
+
+![CustomDomain™: custom domains, without the friction. A SaaS settings page with the connect widget open on app.example.com.](media/hero.png)
+
+![The problem: over 100 providers can hold a domain, customers do not know which one holds theirs, and the manual DNS route is a list of steps they cannot finish.](media/problem.png)
+
+![How it works: the customer enters a domain, the provider is detected, one secure sign-in is approved, and the records are set up and kept in sync.](media/how.png)
+
+![API and SDK: mint a token on your server, call open() from customdomain-js, and listen for the success event.](media/build.png)
+
+![The AI assistant connector: the widget, the API and SDK, and the connector are three ways into the same setup.](media/assistant.png)
+
+The sources are plain HTML in [`media/src`](media/src). Run `media/render.sh` (headless Chrome) to rebuild the PNGs.
+
 ## Quickstart
 
 Most clients sign in with OAuth, so there is no key to copy: a browser opens, a person approves what the agent
