@@ -32,7 +32,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The OpenAI plugin readme points to the pricing page.
 - Documentation only: no change to the tools, the hosted server or `server.json`. The `get-usage` wording and a server version bump wait for the hosted server change (product slice S5); `TOOLS.md` is regenerated from the hosted `tools/list` output when that ships.
 
-## [0.9.0] (released when the hosted server reports it)
+## [0.9.0] (2026-12-25)
 
 The server reports 0.9.0. The hosted list is the same 29 platform tools as late 0.8.0; this version records what
 changed on the server after 0.8.0 shipped on 2026-12-04 without a version change.
