@@ -32,6 +32,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The OpenAI plugin readme points to the pricing page.
 - Documentation only: no change to the tools, the hosted server or `server.json`. The `get-usage` wording and a server version bump wait for the hosted server change (product slice S5); `TOOLS.md` is regenerated from the hosted `tools/list` output when that ships.
 
+## [0.9.0] (2026-12-25)
+
+The server reports 0.9.0. The hosted list is the same 29 platform tools as late 0.8.0; this version records what
+changed on the server after 0.8.0 shipped on 2026-12-04 without a version change.
+
+### Changed
+
+- **Emailed confirm code for risky agent actions.** When a delegated agent asks for one of four actions that cannot be
+  undone, the server reports first and the person confirms with a code sent to their email before anything changes.
+- **Logs keep credentials out.** The server leaves keys and tokens out of what it logs.
+- **The hosted list no longer depends on a switch.** The hosted endpoint always serves the platform tools; the tools
+  that start a connection, add email records, forward a domain or look up a provider run only on the stdio transport.
+- **Two tools joined the hosted list since the 0.8.0 tool reference:** `update-webhook` (scope `app:write`) and
+  `get-analytics` (scope `stats:read`).
+- The `get-billing-notice` description no longer mentions a trial, since no plan has one.
+- `TOOLS.md` is copied from the server's generated reference: protocol `2025-11-25`, the 29 hosted tools first, then
+  the 19 that run only over stdio. The README has a table of the hosted tools, and `server.json` lists the same 29.
+
+### Added
+
+- `scripts/check-live-tools.mjs` compares the tool names in `TOOLS.md` and `server.json` with the live manifest
+  and fails when they differ (`--strict-version` also fails on a version difference).
+
 ## [0.8.0] - 2026-12-04
 
 ### Changed
@@ -278,6 +301,7 @@ there are no earlier entries.
 - The `server.json` description here is newer than the one the registry shows for 0.4.0. A registry version
   is immutable, so the new description reaches the registry with the next version.
 
+[0.9.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.9.0
 [0.8.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.8.0
 [0.7.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.7.0
 [0.6.0]: https://github.com/CUSTOM-DOMAIN-APP/customdomain-mcp/releases/tag/v0.6.0
